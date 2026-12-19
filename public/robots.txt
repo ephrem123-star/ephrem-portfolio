@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://YOUR_VERCEL_URL/sitemap.xml
+Sitemap: https://ephrem-portfolio-nine.vercel.app/sitemap.xml
