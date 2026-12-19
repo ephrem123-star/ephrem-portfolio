@@ -1,0 +1,10 @@
+{
+  "description": "Explore data scientist Ephrem Ftye’s projects, skills, experience, and education, with links to live apps and a direct way to connect.",
+  "robots": {
+    "index": true
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

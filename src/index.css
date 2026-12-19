@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', sans-serif;
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --color-base: #080e1a;
+  --color-panel: #0e1727;
+  --color-edge: #233149;
+  --color-accent: #6599ff;
+  --color-signal: #6ae4f5;
+  --color-ink: #f3f7ff;
+  --color-muted: #a8b5cb;
+  --animate-arrive: arrive .55s ease-out both;
+}
+
+@keyframes arrive {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body { @apply bg-base font-sans text-ink; }
+  h1, h2, h3 { @apply font-heading; }
+  section[id] { scroll-margin-top: 5.75rem; }
+  button { cursor: pointer; }
+  :has(dialog[open]) { overscroll-behavior: contain; }
+  body:has(dialog[open]) { overflow: hidden; }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid #67e8f9;
+    outline-offset: 3px;
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      main section[id]:not(#home) > :first-child {
+        animation: arrive linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry min(18%, 7rem);
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
