@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { projects, type Project } from './projects'
-import { DataLandscape, ProjectVisual } from './visuals'
+import { ProjectVisual } from './visuals'
 
 const icons = {
   arrow: 'M4 12h15m-6-6 6 6-6 6', external: 'M13 5h6v6m0-6-9 9m7-1v6H5V7h6',
@@ -53,24 +53,6 @@ function Heading({ label, title, children }: { label: string; title: string; chi
     <div className="mb-3 flex items-center gap-2.5 font-mono text-sm font-medium tracking-[0.12em] text-signal uppercase"><span className="h-px w-6 bg-signal" />{label}</div>
     <h2 className="max-w-[22ch] text-4xl leading-[1.06] font-bold tracking-[-0.055em] sm:text-[3.25rem]">{title}</h2>
     {children && <p className="mt-3 max-w-xl text-base leading-7 text-muted">{children}</p>}
-  </div>
-}
-
-function Portrait() {
-  return <div className="relative isolate mx-auto grid min-h-[360px] w-full max-w-[610px] place-items-center sm:min-h-[440px]">
-    <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,#183b7888,transparent_70%)]"/>
-    <DataLandscape/>
-    <span aria-hidden="true" className="absolute top-[12%] right-[4%] hidden rounded-md border border-blue-400/25 bg-base px-3 py-2 font-mono text-xs tracking-wider text-blue-200 sm:block">DATA → MODEL → APP</span>
-    <figure className="relative w-[min(70%,274px)] -translate-y-4 rounded-xl border border-blue-400/45 bg-[#101c30] p-2.5 shadow-[0_0_60px_#3476fb28]">
-      <div className={`relative grid aspect-[1.12] place-items-center overflow-hidden rounded-lg border border-dashed border-blue-400/45 bg-[#101b30] ${grid}`}>
-        <img src="/profile.jpg" alt="Ephrem Ftye" className="h-full w-full rounded-xl object-cover object-top"/>
-      </div>
-      <figcaption className="px-2 pt-3 pb-1">
-        <strong className="block font-heading text-xl leading-tight">Ephrem Ftye</strong>
-        <span className="mt-1 flex items-center gap-1.5 text-sm text-muted"><Icon name="pin" size={14}/> Dessie, Ethiopia</span>
-      </figcaption>
-    </figure>
-    <span aria-hidden="true" className="absolute bottom-4 left-[5%] flex items-center gap-2 rounded-md border border-blue-400/25 bg-base px-3 py-2 font-mono text-xs tracking-wider text-blue-200"><Icon name="pulse" size={16}/> DATA SCIENCE</span>
   </div>
 }
 
@@ -136,6 +118,36 @@ const contact: { icon: IconName; label: string; value: string; href: string; ext
   {icon: 'phone', label: 'Phone', value: '+251 926768893', href: 'tel:+251926768893'},
 ]
 
+function ProfileModal({ onClose }: { onClose: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null)
+  useEffect(() => { ref.current?.showModal() }, [])
+  const stats = [['0', 'Years Experience'], ['9+', 'Projects Completed'], ['10+', 'Technologies'], ['3', 'Certifications']]
+  const profileContacts = contact.filter(({ label }) => ['Email', 'Phone', 'Location'].includes(label))
+  return <dialog ref={ref} onClose={onClose} onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close() }} aria-labelledby="profile-title" className="fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-2xl overflow-auto rounded-2xl border border-slate-700 bg-panel text-ink shadow-2xl backdrop:bg-black/70 backdrop:backdrop-blur-sm">
+    <div className="p-5 sm:p-7">
+      <div className="mb-6 flex items-center justify-between gap-3"><h2 id="profile-title" className="font-heading text-2xl font-bold">Profile</h2><button autoFocus aria-label="Close profile" className={`${ghost} !px-3`} onClick={() => ref.current?.close()}><Icon name="close"/></button></div>
+      <div className="flex flex-col items-center gap-5 sm:flex-row sm:items-start">
+        <img src="/profile.jpg" alt="Ephrem Ftye" className="size-24 shrink-0 rounded-full border-2 border-accent object-cover object-top ring-4 ring-blue-400/15"/>
+        <div className="text-center sm:text-left">
+          <h3 className="font-heading text-2xl font-bold">Ephrem Ftye</h3>
+          <span className="mt-2 inline-flex rounded-full border border-accent/35 bg-accent/10 px-3 py-1 text-xs font-semibold text-blue-200">Data Scientist &amp; ML Engineer</span>
+          <p className="mt-3 text-sm leading-6 text-muted">I am a Data Science graduate from Bahir Dar University with a strong interest in machine learning, deep learning, data analytics, and intelligent application development.</p>
+        </div>
+      </div>
+      <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {stats.map(([value, label]) => <div key={label} className={`${panel} px-3 py-3 text-center`}><strong className="block font-heading text-xl text-blue-200">{value}</strong><span className="mt-1 block text-xs leading-4 text-muted">{label}</span></div>)}
+      </div>
+      <section className="mt-6">
+        <h3 className="mb-3 font-heading text-lg font-bold">Contact Information</h3>
+        <ul className="space-y-2">{profileContacts.map(({ icon, label, value, href, external }) => <li key={label}><a href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined} className="group flex min-h-12 items-center gap-3 rounded-lg border border-edge bg-base/50 px-3 py-2 hover:border-blue-400/40">
+          <span className="grid size-9 shrink-0 place-items-center rounded-full border border-accent/25 bg-accent/10 text-blue-300"><Icon name={icon} size={17}/></span>
+          <span className="min-w-0"><span className="block text-xs text-muted">{label}</span><span className="block break-words text-sm text-ink group-hover:text-blue-200">{value}</span></span>
+        </a></li>)}</ul>
+      </section>
+    </div>
+  </dialog>
+}
+
 function ContactForm() {
   const [feedback, setFeedback] = useState<'invalid' | 'sending' | 'success' | 'error' | null>(null)
   const control = 'mt-2 min-h-11 w-full rounded-lg border border-slate-700 bg-base px-3 py-2.5 text-sm text-ink placeholder:text-muted'
@@ -184,11 +196,14 @@ function ContactForm() {
   </form>
 }
 
-function Header({ active, setActive }: { active: string; setActive: (s: string) => void }) {
+function Header({ active, setActive, onOpenProfile }: { active: string; setActive: (s: string) => void; onOpenProfile: () => void }) {
   const drawer = useRef<HTMLDialogElement>(null)
   return <header className="sticky top-0 z-30 border-b border-edge bg-base/95 backdrop-blur-xl">
     <div className={`${wrap} flex h-[72px] items-center justify-between gap-3`}>
-      <a className="flex min-h-11 shrink-0 items-center gap-3 font-heading text-base font-extrabold" href="#home" onClick={() => setActive('Home')}><span className="grid size-9 place-items-center rounded-lg border border-blue-400/35 bg-blue-400/15 text-sm font-extrabold text-blue-300">EF</span>Ephrem Ftye</a>
+      <div className="flex min-h-11 shrink-0 items-center gap-3 font-heading text-base font-extrabold">
+        <button type="button" aria-label="Open profile card" aria-haspopup="dialog" onClick={onOpenProfile} className="group size-10 cursor-pointer overflow-hidden rounded-full border border-blue-400/45 transition duration-200 hover:scale-105 hover:border-signal hover:shadow-[0_0_18px_#6599ff55]"><img src="/profile.jpg" alt="" className="size-full object-cover object-top transition duration-200 group-hover:scale-110"/></button>
+        <a href="#home" onClick={() => setActive('Home')}>Ephrem Ftye</a>
+      </div>
       <nav aria-label="Main navigation" className="hidden items-center gap-1 lg:flex">{nav.map(item => <a key={item} href={`#${item.toLowerCase()}`} onClick={() => setActive(item)} aria-current={active === item ? 'location' : undefined} className={`inline-flex min-h-11 items-center rounded-md px-2.5 text-sm font-medium hover:bg-white/5 hover:text-ink ${active === item ? 'text-blue-300' : 'text-muted'}`}>{item}</a>)}</nav>
       <a href="/Ephrem_Ftye_CV.pdf" download="Ephrem_Ftye_CV.pdf" className={`${primary} hidden lg:inline-flex`}><Icon name="download" size={16}/> Download CV</a>
       <button aria-label="Open navigation menu" aria-haspopup="dialog" aria-controls="mobile-navigation" onClick={() => drawer.current?.showModal()} className={`${outline} !px-3 lg:hidden`}><Icon name="menu"/></button>
@@ -205,6 +220,7 @@ function Header({ active, setActive }: { active: string; setActive: (s: string) 
 
 export default function App() {
   const [active, setActive] = useState('Home')
+  const [profileOpen, setProfileOpen] = useState(false)
   const [filter, setFilter] = useState('All')
   const [selected, setSelected] = useState<Project | null>(null)
   const liveCount = projects.filter(p => p.theme).length
@@ -223,23 +239,22 @@ export default function App() {
   }, [])
   return <>
     <a href="#home" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-panel focus:p-3">Skip to content</a>
-    <Header active={active} setActive={setActive}/>
+    <Header active={active} setActive={setActive} onOpenProfile={() => setProfileOpen(true)}/>
     <main>
       <section id="home" tabIndex={-1} className="relative isolate overflow-hidden border-b border-edge bg-[radial-gradient(ellipse_at_82%_42%,#13274d,transparent_57%)]">
         <div aria-hidden="true" className={`pointer-events-none absolute inset-0 -z-10 mask-[linear-gradient(to_left,black,transparent_77%)] ${grid}`}/>
-        <div className={`${wrap} grid items-center gap-4 pt-13 pb-7 sm:pt-17 lg:grid-cols-[1.11fr_1fr] lg:gap-8 lg:pt-[72px] lg:pb-[60px]`}>
-          <div className="motion-safe:animate-arrive">
+        <div className={`${wrap} flex justify-center pt-13 pb-7 sm:pt-17 lg:pt-[72px] lg:pb-[60px]`}>
+          <div className="motion-safe:animate-arrive w-full max-w-4xl text-center">
             <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-accent/35 bg-accent/10 px-3 py-1.5 font-mono text-xs font-semibold tracking-[0.15em] text-blue-200"><span className="size-1.5 rounded-full bg-signal"/> DATA SCIENCE PORTFOLIO</span>
             <h1 className="text-[clamp(2.65rem,5.05vw,4.75rem)] leading-[.99] font-bold tracking-[-0.065em]">Turning Data Into <span className="block bg-linear-to-r from-[#82aaff] via-[#77c3ff] to-[#96ecfa] bg-clip-text text-transparent">Intelligence.</span>{' '}<span className="mt-3 block text-[clamp(1.7rem,3.05vw,2.9rem)] leading-[1.13] tracking-[-0.05em]">Building Solutions That Matter.</span></h1>
-            <p className="mt-5 max-w-[550px] text-base leading-7 text-muted">Hi, I'm <strong className="font-semibold text-ink">Ephrem Ftye</strong> — a Data Science graduate passionate about transforming data into meaningful insights and building intelligent applications using machine learning, deep learning, and data analytics.</p>
-            <p className="mt-3 max-w-[550px] text-sm leading-6 text-muted">I enjoy solving real-world problems through data-driven approaches, developing predictive models, and deploying practical applications that make technology useful and accessible.</p>
-            <div className="mt-7 flex flex-wrap items-center gap-2.5">
+            <p className="mx-auto mt-5 max-w-[550px] text-base leading-7 text-muted">Hi, I'm <strong className="font-semibold text-ink">Ephrem Ftye</strong> — a Data Science graduate passionate about transforming data into meaningful insights and building intelligent applications using machine learning, deep learning, and data analytics.</p>
+            <p className="mx-auto mt-3 max-w-[550px] text-sm leading-6 text-muted">I enjoy solving real-world problems through data-driven approaches, developing predictive models, and deploying practical applications that make technology useful and accessible.</p>
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-2.5">
               <a href="#projects" className={primary}>Explore My Projects <Icon name="arrow" size={18}/></a>
               <a href="#contact" className={outline}>Contact Me</a>
               <a href="/Ephrem_Ftye_CV.pdf" download="Ephrem_Ftye_CV.pdf" className={ghost}><Icon name="download" size={17}/> Download CV</a>
             </div>
           </div>
-          <Portrait/>
         </div>
         <div className={`${wrap} pb-8 sm:pb-10`}><ul className="grid gap-px overflow-hidden rounded-xl border border-edge bg-edge sm:grid-cols-3">
           {indicators.map(([icon, text, detail]) => <li key={text} className="flex items-center gap-3.5 bg-panel px-4 py-4 lg:px-6"><span className="grid size-10 shrink-0 place-items-center rounded-lg border border-accent/25 bg-accent/10 text-blue-300"><Icon name={icon}/></span><span><strong className="block font-heading text-base">{text}</strong><span className="mt-0.5 block text-sm text-muted">{detail}</span></span></li>)}
@@ -310,6 +325,7 @@ export default function App() {
         <div className="flex gap-2">{contact.filter(item => ['GitHub', 'LinkedIn', 'Email'].includes(item.label)).map(({icon, label, href, external}) => <a href={href} key={label} aria-label={label} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined} className={`${outline} !px-3`}><Icon name={icon} size={18}/></a>)}</div></div>
       <div className="mt-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-edge pt-3"><nav aria-label="Footer navigation" className="flex flex-wrap gap-x-4">{nav.map(item => <a key={item} href={`#${item.toLowerCase()}`} className="inline-flex min-h-11 items-center text-sm text-muted hover:text-blue-300">{item}</a>)}</nav><p className="text-sm text-muted">© 2026 Ephrem Ftye.</p></div>
     </div></footer>
+    {profileOpen && <ProfileModal onClose={() => setProfileOpen(false)}/>}
     {selected && <ProjectDialog project={selected} onClose={() => setSelected(null)}/>}
   </>
 }
