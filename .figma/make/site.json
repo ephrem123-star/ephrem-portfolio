@@ -1,7 +1,11 @@
 {
-  "description": "Explore data scientist Ephrem Ftye’s projects, skills, experience, and education, with links to live apps and a direct way to connect.",
+  "title": "Ephrem Ftye — Data Science Portfolio",
+  "description": "Data Science graduate specializing in machine learning, deep learning, and data analytics.",
   "robots": {
     "index": true
+  },
+  "openGraph": {
+    "image": "https://ephrem-portfolio-nine.vercel.app/profile.jpg"
   },
   "accessibility": {
     "addBypassLinks": false,
