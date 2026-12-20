@@ -48,6 +48,74 @@ function External({ href, children, className = outline }: { href: string; child
   return <a href={href} target="_blank" rel="noopener noreferrer" className={className}>{children}</a>
 }
 
+function TypingEffect() {
+  const phrases = ['Turning Data Into Intelligence.', 'Data Scientist & ML Engineer', 'Building Solutions That Matter.']
+  const [text, setText] = useState('')
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setText(phrases[0])
+      return
+    }
+
+    let phraseIndex = 0
+    let characterIndex = 0
+    let deleting = false
+    let timeout: number
+    const type = () => {
+      const phrase = phrases[phraseIndex]
+      characterIndex += deleting ? -1 : 1
+      setText(phrase.slice(0, characterIndex))
+
+      if (characterIndex === phrase.length) {
+        deleting = true
+        timeout = window.setTimeout(type, 1500)
+      } else if (characterIndex === 0) {
+        deleting = false
+        phraseIndex = (phraseIndex + 1) % phrases.length
+        timeout = window.setTimeout(type, 350)
+      } else {
+        timeout = window.setTimeout(type, deleting ? 38 : 62)
+      }
+    }
+
+    timeout = window.setTimeout(type, 400)
+    return () => window.clearTimeout(timeout)
+  }, [])
+
+  return <p aria-label={text} className="mx-auto mt-3 flex min-h-[3.5rem] max-w-[34rem] items-start justify-center text-xl leading-7 font-semibold text-blue-200 sm:min-h-[2rem] sm:items-center lg:mx-0 lg:justify-start sm:text-2xl">
+    <span aria-hidden="true">{text}</span><span aria-hidden="true" className="ml-1 animate-pulse text-signal">|</span>
+  </p>
+}
+
+function CodeCard() {
+  const codeLine = 'block whitespace-pre'
+  return <div className="relative mx-auto w-full max-w-[530px]">
+    <div aria-hidden="true" className="absolute -inset-8 rounded-[2rem] bg-[radial-gradient(ellipse_at_center,#26c6f555,transparent_68%)] blur-2xl"/>
+    <div className="relative overflow-hidden rounded-2xl border border-cyan-300/25 bg-[#08111ee8] shadow-[0_0_50px_#2bbde822] backdrop-blur-xl">
+      <div className="flex items-center gap-2 border-b border-cyan-100/10 px-4 py-3">
+        <span aria-hidden="true" className="size-2.5 rounded-full bg-[#ff5f57]"/>
+        <span aria-hidden="true" className="size-2.5 rounded-full bg-[#febc2e]"/>
+        <span aria-hidden="true" className="size-2.5 rounded-full bg-[#28c840]"/>
+        <span className="ml-3 font-mono text-xs text-slate-400">profile.py</span>
+      </div>
+      <pre aria-label={'class DataScientist: name = "Ephrem Ftye"; location = "Dessie, Ethiopia"; focus = ["Machine Learning", "Deep Learning", "Data Analytics"]; stack = ["Python", "SQL", "Power BI", "Scikit-learn"]; stats = {"projects": "9+", "certifications": 3}'} className="overflow-x-auto px-4 py-5 font-mono text-[clamp(.68rem,2.1vw,.875rem)] leading-7 sm:px-6 sm:py-6"><code>
+        <span className={codeLine}><span className="text-violet-300">class</span> <span className="text-amber-200">DataScientist</span>:</span>
+        <span className={codeLine}>    <span className="text-sky-200">name</span> = <span className="text-emerald-300">"Ephrem Ftye"</span></span>
+        <span className={codeLine}>    <span className="text-sky-200">location</span> = <span className="text-emerald-300">"Dessie, Ethiopia"</span></span>
+        <span className={codeLine}>    <span className="text-sky-200">focus</span> = [<span className="text-emerald-300">"Machine Learning"</span>,</span>
+        <span className={codeLine}>             <span className="text-emerald-300">"Deep Learning"</span>,</span>
+        <span className={codeLine}>             <span className="text-emerald-300">"Data Analytics"</span>]</span>
+        <span className={codeLine}>    <span className="text-sky-200">stack</span> = [<span className="text-emerald-300">"Python"</span>, <span className="text-emerald-300">"SQL"</span>,</span>
+        <span className={codeLine}>             <span className="text-emerald-300">"Power BI"</span>,</span>
+        <span className={codeLine}>             <span className="text-emerald-300">"Scikit-learn"</span>]</span>
+        <span className={codeLine}>    <span className="text-sky-200">stats</span> = {'{'}<span className="text-emerald-300">"projects"</span>: <span className="text-emerald-300">"9+"</span>,</span>
+        <span className={codeLine}>             <span className="text-emerald-300">"certifications"</span>: <span className="text-orange-300">3</span>{'}'}</span>
+      </code></pre>
+    </div>
+  </div>
+}
+
 function Heading({ label, title, children }: { label: string; title: string; children?: ReactNode }) {
   return <div>
     <div className="mb-3 flex items-center gap-2.5 font-mono text-sm font-medium tracking-[0.12em] text-signal uppercase"><span className="h-px w-6 bg-signal" />{label}</div>
@@ -241,22 +309,29 @@ export default function App() {
     <a href="#home" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-panel focus:p-3">Skip to content</a>
     <Header active={active} setActive={setActive} onOpenProfile={() => setProfileOpen(true)}/>
     <main>
-      <section id="home" tabIndex={-1} className="relative isolate overflow-hidden border-b border-edge bg-[radial-gradient(ellipse_at_82%_42%,#13274d,transparent_57%)]">
+      <section id="home" tabIndex={-1} className="relative isolate flex min-h-[calc(100vh-80px)] flex-col overflow-hidden border-b border-edge bg-[radial-gradient(ellipse_at_75%_42%,#13274d,transparent_57%)]">
         <div aria-hidden="true" className={`pointer-events-none absolute inset-0 -z-10 mask-[linear-gradient(to_left,black,transparent_77%)] ${grid}`}/>
-        <div className={`${wrap} flex justify-center pt-13 pb-7 sm:pt-17 lg:pt-[72px] lg:pb-[60px]`}>
-          <div className="motion-safe:animate-arrive w-full max-w-4xl text-center">
+        <div className={`${wrap} grid flex-1 items-center gap-10 py-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:py-10`}>
+          <div className="motion-safe:animate-arrive text-center lg:text-left">
             <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-accent/35 bg-accent/10 px-3 py-1.5 font-mono text-xs font-semibold tracking-[0.15em] text-blue-200"><span className="size-1.5 rounded-full bg-signal"/> DATA SCIENCE PORTFOLIO</span>
-            <h1 className="text-[clamp(2.65rem,5.05vw,4.75rem)] leading-[.99] font-bold tracking-[-0.065em]">Turning Data Into <span className="block bg-linear-to-r from-[#82aaff] via-[#77c3ff] to-[#96ecfa] bg-clip-text text-transparent">Intelligence.</span>{' '}<span className="mt-3 block text-[clamp(1.7rem,3.05vw,2.9rem)] leading-[1.13] tracking-[-0.05em]">Building Solutions That Matter.</span></h1>
-            <p className="mx-auto mt-5 max-w-[550px] text-base leading-7 text-muted">Hi, I'm <strong className="font-semibold text-ink">Ephrem Ftye</strong> — a Data Science graduate passionate about transforming data into meaningful insights and building intelligent applications using machine learning, deep learning, and data analytics.</p>
-            <p className="mx-auto mt-3 max-w-[550px] text-sm leading-6 text-muted">I enjoy solving real-world problems through data-driven approaches, developing predictive models, and deploying practical applications that make technology useful and accessible.</p>
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-2.5">
+            <h1 className="text-[clamp(2.75rem,5.5vw,4.75rem)] leading-[1.02] font-bold tracking-[-0.065em]">Hi, I'm <span className="bg-linear-to-r from-white via-[#c6eaff] to-[#77c3ff] bg-clip-text text-transparent">Ephrem Ftye</span></h1>
+            <TypingEffect/>
+            <p className="mx-auto mt-4 max-w-[550px] text-base leading-7 text-muted lg:mx-0">Hi, I'm <strong className="font-semibold text-ink">Ephrem Ftye</strong> — a Data Science graduate passionate about transforming data into meaningful insights and building intelligent applications using machine learning, deep learning, and data analytics.</p>
+            <p className="mx-auto mt-2 max-w-[550px] text-sm leading-6 text-muted lg:mx-0">I enjoy solving real-world problems through data-driven approaches, developing predictive models, and deploying practical applications that make technology useful and accessible.</p>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 lg:justify-start">
               <a href="#projects" className={primary}>Explore My Projects <Icon name="arrow" size={18}/></a>
               <a href="#contact" className={outline}>Contact Me</a>
               <a href="/Ephrem_Ftye_CV.pdf" download="Ephrem_Ftye_CV.pdf" className={ghost}><Icon name="download" size={17}/> Download CV</a>
             </div>
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-2 lg:justify-start">
+              <External href={github} className={`${ghost} !min-h-10 !px-3 text-sm`}><Icon name="github" size={17}/> GitHub</External>
+              <External href={linkedin} className={`${ghost} !min-h-10 !px-3 text-sm`}><Icon name="linkedin" size={17}/> LinkedIn</External>
+              <a href={`mailto:${email}`} className={`${ghost} !min-h-10 !px-3 text-sm`}><Icon name="mail" size={17}/> Email</a>
+            </div>
           </div>
+          <div className="motion-safe:animate-arrive"><CodeCard/></div>
         </div>
-        <div className={`${wrap} pb-8 sm:pb-10`}><ul className="grid gap-px overflow-hidden rounded-xl border border-edge bg-edge sm:grid-cols-3">
+        <div className={`${wrap} pb-6 sm:pb-8`}><ul className="grid gap-px overflow-hidden rounded-xl border border-edge bg-edge sm:grid-cols-3">
           {indicators.map(([icon, text, detail]) => <li key={text} className="flex items-center gap-3.5 bg-panel px-4 py-4 lg:px-6"><span className="grid size-10 shrink-0 place-items-center rounded-lg border border-accent/25 bg-accent/10 text-blue-300"><Icon name={icon}/></span><span><strong className="block font-heading text-base">{text}</strong><span className="mt-0.5 block text-sm text-muted">{detail}</span></span></li>)}
         </ul></div>
       </section>
