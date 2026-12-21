@@ -49,7 +49,7 @@ function External({ href, children, className = outline }: { href: string; child
 }
 
 function TypingEffect() {
-  const phrases = ['Turning Data Into Intelligence.', 'Data Scientist', 'ML Engineer', 'Data Analyst']
+  const phrases = ['Data Scientist', 'ML Engineer', 'Data Analyst']
   const [text, setText] = useState('')
 
   useEffect(() => {
@@ -284,9 +284,10 @@ export default function App() {
         <div className={`${wrap} grid flex-1 items-center gap-10 py-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:py-10`}>
           <div className="motion-safe:animate-arrive text-center lg:text-left">
             <h1 className="text-[clamp(2.75rem,5.5vw,4.75rem)] leading-[1.02] font-bold tracking-[-0.065em] text-white">Ephrem Ftye</h1>
+            <p className="mt-2 mb-3 text-2xl font-semibold text-slate-200 md:text-3xl">Turning Data Into <span className="text-blue-200">Intelligence.</span></p>
             <TypingEffect/>
             <p className="mx-auto mt-4 max-w-[550px] text-base leading-7 text-muted lg:mx-0">Data Science graduate passionate about turning raw, complex data into clear insights and reliable decisions. I build machine learning models, interactive dashboards, and practical AI applications that solve real-world problems.</p>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5 md:mt-10 lg:justify-start">
+            <div className="mt-14 flex flex-wrap items-center justify-center gap-2.5 md:mt-20 lg:justify-start">
               <a href="#projects" className={primary}>Explore My Projects <Icon name="arrow" size={18}/></a>
               <a href="#contact" className={outline}>Contact Me</a>
               <a href="/Ephrem_Ftye_CV.pdf" download="Ephrem_Ftye_CV.pdf" className={ghost}><Icon name="download" size={17}/> Download CV</a>
