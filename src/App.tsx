@@ -49,7 +49,7 @@ function External({ href, children, className = outline }: { href: string; child
 }
 
 function TypingEffect() {
-  const phrases = ['Data Scientist', 'ML Engineer', 'Data Analyst']
+  const phrases = ['Turning Data Into Intelligence.', 'Data Scientist', 'ML Engineer', 'Data Analyst']
   const [text, setText] = useState('')
 
   useEffect(() => {
@@ -286,16 +286,15 @@ export default function App() {
             <h1 className="text-[clamp(2.75rem,5.5vw,4.75rem)] leading-[1.02] font-bold tracking-[-0.065em] text-white">Ephrem Ftye</h1>
             <TypingEffect/>
             <p className="mx-auto mt-4 max-w-[550px] text-base leading-7 text-muted lg:mx-0">Data Science graduate passionate about turning raw, complex data into clear insights and reliable decisions. I build machine learning models, interactive dashboards, and practical AI applications that solve real-world problems.</p>
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 lg:justify-start">
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5 md:mt-10 lg:justify-start">
               <a href="#projects" className={primary}>Explore My Projects <Icon name="arrow" size={18}/></a>
               <a href="#contact" className={outline}>Contact Me</a>
               <a href="/Ephrem_Ftye_CV.pdf" download="Ephrem_Ftye_CV.pdf" className={ghost}><Icon name="download" size={17}/> Download CV</a>
             </div>
           </div>
-          <div className="motion-safe:animate-arrive flex justify-center lg:justify-end">
-            <div className="relative grid size-64 place-items-center rounded-full border border-cyan-300/30 bg-blue-400/5 p-2 shadow-[0_0_70px_#2bbde822] ring-1 ring-blue-400/20 sm:size-80 lg:size-[22rem]">
-              <div aria-hidden="true" className="pointer-events-none absolute -inset-6 z-0 rounded-full bg-[radial-gradient(circle,#26c6f52b,transparent_68%)] blur-2xl"/>
-              <img src="/profile.jpg" alt="Ephrem Ftye" className="relative z-10 size-full rounded-full border border-blue-200/20 object-cover object-top"/>
+          <div className="motion-safe:animate-arrive flex items-center justify-center lg:justify-end">
+            <div className="relative grid aspect-square w-52 h-52 sm:w-56 sm:h-56 md:w-64 md:h-64 place-items-center overflow-hidden rounded-full border border-cyan-300/30 bg-blue-400/5 shadow-[0_0_70px_#2bbde822] ring-1 ring-blue-400/20">
+              <img src="/profile.jpg" alt="Ephrem Ftye" className="h-full w-full object-cover object-top"/>
             </div>
           </div>
         </div>
