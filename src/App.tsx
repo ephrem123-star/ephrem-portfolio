@@ -49,7 +49,7 @@ function External({ href, children, className = outline }: { href: string; child
 }
 
 function TypingEffect() {
-  const phrases = ['Turning Data Into Intelligence.', 'Data Scientist & ML Engineer', 'Building Solutions That Matter.']
+  const phrases = ['Data Scientist', 'ML Engineer', 'Data Analyst']
   const [text, setText] = useState('')
 
   useEffect(() => {
@@ -83,37 +83,9 @@ function TypingEffect() {
     return () => window.clearTimeout(timeout)
   }, [])
 
-  return <p aria-label={text} className="mx-auto mt-3 flex min-h-[3.5rem] max-w-[34rem] items-start justify-center text-xl leading-7 font-semibold text-blue-200 sm:min-h-[2rem] sm:items-center lg:mx-0 lg:justify-start sm:text-2xl">
+  return <p aria-label={text} className="mx-auto mt-3 flex min-h-[2.5rem] max-w-[34rem] items-center justify-center text-xl leading-7 font-semibold text-blue-200 sm:text-2xl lg:mx-0 lg:justify-start">
     <span aria-hidden="true">{text}</span><span aria-hidden="true" className="ml-1 animate-pulse text-signal">|</span>
   </p>
-}
-
-function CodeCard() {
-  const codeLine = 'block whitespace-pre'
-  return <div className="relative mx-auto w-full max-w-[530px]">
-    <div aria-hidden="true" className="absolute -inset-8 rounded-[2rem] bg-[radial-gradient(ellipse_at_center,#26c6f555,transparent_68%)] blur-2xl"/>
-    <div className="relative overflow-hidden rounded-2xl border border-cyan-300/25 bg-[#08111ee8] shadow-[0_0_50px_#2bbde822] backdrop-blur-xl">
-      <div className="flex items-center gap-2 border-b border-cyan-100/10 px-4 py-3">
-        <span aria-hidden="true" className="size-2.5 rounded-full bg-[#ff5f57]"/>
-        <span aria-hidden="true" className="size-2.5 rounded-full bg-[#febc2e]"/>
-        <span aria-hidden="true" className="size-2.5 rounded-full bg-[#28c840]"/>
-        <span className="ml-3 font-mono text-xs text-slate-400">profile.py</span>
-      </div>
-      <pre aria-label={'class DataScientist: name = "Ephrem Ftye"; location = "Dessie, Ethiopia"; focus = ["Machine Learning", "Deep Learning", "Data Analytics"]; stack = ["Python", "SQL", "Power BI", "Scikit-learn"]; stats = {"projects": "9+", "certifications": 3}'} className="overflow-x-auto px-4 py-5 font-mono text-[clamp(.68rem,2.1vw,.875rem)] leading-7 sm:px-6 sm:py-6"><code>
-        <span className={codeLine}><span className="text-violet-300">class</span> <span className="text-amber-200">DataScientist</span>:</span>
-        <span className={codeLine}>    <span className="text-sky-200">name</span> = <span className="text-emerald-300">"Ephrem Ftye"</span></span>
-        <span className={codeLine}>    <span className="text-sky-200">location</span> = <span className="text-emerald-300">"Dessie, Ethiopia"</span></span>
-        <span className={codeLine}>    <span className="text-sky-200">focus</span> = [<span className="text-emerald-300">"Machine Learning"</span>,</span>
-        <span className={codeLine}>             <span className="text-emerald-300">"Deep Learning"</span>,</span>
-        <span className={codeLine}>             <span className="text-emerald-300">"Data Analytics"</span>]</span>
-        <span className={codeLine}>    <span className="text-sky-200">stack</span> = [<span className="text-emerald-300">"Python"</span>, <span className="text-emerald-300">"SQL"</span>,</span>
-        <span className={codeLine}>             <span className="text-emerald-300">"Power BI"</span>,</span>
-        <span className={codeLine}>             <span className="text-emerald-300">"Scikit-learn"</span>]</span>
-        <span className={codeLine}>    <span className="text-sky-200">stats</span> = {'{'}<span className="text-emerald-300">"projects"</span>: <span className="text-emerald-300">"9+"</span>,</span>
-        <span className={codeLine}>             <span className="text-emerald-300">"certifications"</span>: <span className="text-orange-300">3</span>{'}'}</span>
-      </code></pre>
-    </div>
-  </div>
 }
 
 function Heading({ label, title, children }: { label: string; title: string; children?: ReactNode }) {
@@ -291,11 +263,9 @@ export default function App() {
   const [profileOpen, setProfileOpen] = useState(false)
   const [filter, setFilter] = useState('All')
   const [selected, setSelected] = useState<Project | null>(null)
-  const liveCount = projects.filter(p => p.theme).length
   const filtered = projects.filter(p => filter === 'All' || p.tags.includes(filter))
   const featured = filtered.filter(p => p.theme)
   const additional = filtered.filter(p => !p.theme)
-  const indicators: [IconName, string, string][] = [['grad', 'BSc Data Science', 'Bahir Dar University'], ['cloud', `${liveCount} Cloud-Deployed Projects`, 'Try the live applications'], ['layers', 'Machine Learning & Analytics', 'Modeling, visualization, and deployment']]
   useEffect(() => {
     const sync = () => {
       const current = [...nav].reverse().find(item => (document.getElementById(item.toLowerCase())?.getBoundingClientRect().top ?? Infinity) <= 120)
@@ -313,27 +283,22 @@ export default function App() {
         <div aria-hidden="true" className={`pointer-events-none absolute inset-0 -z-10 mask-[linear-gradient(to_left,black,transparent_77%)] ${grid}`}/>
         <div className={`${wrap} grid flex-1 items-center gap-10 py-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:py-10`}>
           <div className="motion-safe:animate-arrive text-center lg:text-left">
-            <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-accent/35 bg-accent/10 px-3 py-1.5 font-mono text-xs font-semibold tracking-[0.15em] text-blue-200"><span className="size-1.5 rounded-full bg-signal"/> DATA SCIENCE PORTFOLIO</span>
-            <h1 className="text-[clamp(2.75rem,5.5vw,4.75rem)] leading-[1.02] font-bold tracking-[-0.065em]">Hi, I'm <span className="bg-linear-to-r from-white via-[#c6eaff] to-[#77c3ff] bg-clip-text text-transparent">Ephrem Ftye</span></h1>
+            <h1 className="text-[clamp(2.75rem,5.5vw,4.75rem)] leading-[1.02] font-bold tracking-[-0.065em] text-white">Ephrem Ftye</h1>
             <TypingEffect/>
-            <p className="mx-auto mt-4 max-w-[550px] text-base leading-7 text-muted lg:mx-0">Hi, I'm <strong className="font-semibold text-ink">Ephrem Ftye</strong> — a Data Science graduate passionate about transforming data into meaningful insights and building intelligent applications using machine learning, deep learning, and data analytics.</p>
-            <p className="mx-auto mt-2 max-w-[550px] text-sm leading-6 text-muted lg:mx-0">I enjoy solving real-world problems through data-driven approaches, developing predictive models, and deploying practical applications that make technology useful and accessible.</p>
+            <p className="mx-auto mt-4 max-w-[550px] text-base leading-7 text-muted lg:mx-0">Data Science graduate passionate about turning raw, complex data into clear insights and reliable decisions. I build machine learning models, interactive dashboards, and practical AI applications that solve real-world problems.</p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 lg:justify-start">
               <a href="#projects" className={primary}>Explore My Projects <Icon name="arrow" size={18}/></a>
               <a href="#contact" className={outline}>Contact Me</a>
               <a href="/Ephrem_Ftye_CV.pdf" download="Ephrem_Ftye_CV.pdf" className={ghost}><Icon name="download" size={17}/> Download CV</a>
             </div>
-            <div className="mt-4 flex flex-wrap items-center justify-center gap-2 lg:justify-start">
-              <External href={github} className={`${ghost} !min-h-10 !px-3 text-sm`}><Icon name="github" size={17}/> GitHub</External>
-              <External href={linkedin} className={`${ghost} !min-h-10 !px-3 text-sm`}><Icon name="linkedin" size={17}/> LinkedIn</External>
-              <a href={`mailto:${email}`} className={`${ghost} !min-h-10 !px-3 text-sm`}><Icon name="mail" size={17}/> Email</a>
+          </div>
+          <div className="motion-safe:animate-arrive flex justify-center lg:justify-end">
+            <div className="relative grid size-64 place-items-center rounded-full border border-cyan-300/30 bg-blue-400/5 p-2 shadow-[0_0_70px_#2bbde822] ring-1 ring-blue-400/20 sm:size-80 lg:size-[22rem]">
+              <div aria-hidden="true" className="pointer-events-none absolute -inset-6 z-0 rounded-full bg-[radial-gradient(circle,#26c6f52b,transparent_68%)] blur-2xl"/>
+              <img src="/profile.jpg" alt="Ephrem Ftye" className="relative z-10 size-full rounded-full border border-blue-200/20 object-cover object-top"/>
             </div>
           </div>
-          <div className="motion-safe:animate-arrive"><CodeCard/></div>
         </div>
-        <div className={`${wrap} pb-6 sm:pb-8`}><ul className="grid gap-px overflow-hidden rounded-xl border border-edge bg-edge sm:grid-cols-3">
-          {indicators.map(([icon, text, detail]) => <li key={text} className="flex items-center gap-3.5 bg-panel px-4 py-4 lg:px-6"><span className="grid size-10 shrink-0 place-items-center rounded-lg border border-accent/25 bg-accent/10 text-blue-300"><Icon name={icon}/></span><span><strong className="block font-heading text-base">{text}</strong><span className="mt-0.5 block text-sm text-muted">{detail}</span></span></li>)}
-        </ul></div>
       </section>
       <section id="about" className={`${wrap} py-14 sm:py-20`}>
         <div className="grid gap-8 lg:grid-cols-[1fr_1fr] lg:gap-16">
